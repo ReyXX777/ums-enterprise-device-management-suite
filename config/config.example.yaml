@@ -1,0 +1,23 @@
+server:
+  port: 8080
+  readTimeoutSec: 10
+  writeTimeoutSec: 10
+cert:
+  renewalThresholdHours: 72
+  mtlsRequired: true
+command:
+  timeoutSec: 60
+  maxRetries: 5
+  baseBackoffMs: 500
+  maxBackoffMs: 30000
+  jitterRatio: 0.25
+reconciler:
+  pollIntervalSec: 30
+  heartbeatTimeoutSec: 300
+  stagedRolloutPercent: 10
+telemetry:
+  retentionDays: 90
+  batchSize: 200
+observability:
+  logLevel: info
+  otelEndpoint: http://localhost:4317

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(ums_realtime CXX)
+set(CMAKE_CXX_STANDARD 20)
+add_executable(ums_realtime src/main.cpp src/dispatcher.cpp)
+target_include_directories(ums_realtime PRIVATE include)
+find_package(OpenSSL REQUIRED)
+target_link_libraries(ums_realtime OpenSSL::SSL OpenSSL::Crypto pthread)

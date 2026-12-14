@@ -1,0 +1,13 @@
+syntax = "proto3";
+package ums.mdm.v1;
+option go_package = "ums-mdm/proto";
+message Device { string device_id=1; string tenant_id=2; string platform=3; string mode=4; string state=5; string applied_policy_version=6; string last_seen_at=7; }
+message Policy { string policy_id=1; string version=2; int32 schema_version=3; string config_payload_json=4; string signature=5; }
+message Command { string command_id=1; string device_id=2; string type=3; int32 sequence_id=4; int32 timeout_sec=5; int32 max_retries=6; int32 retry_count=7; string status=8; string expires_at=9; string idempotency_key=10; }
+message CommandAck { string ack_id=1; string command_id=2; string device_id=3; int32 sequence_id=4; string status=5; string error_code=6; string reported_policy_version=7; string signature=8; string executed_at=9; }
+message TelemetrySnapshot { string device_id=1; string captured_at=2; float battery_pct=3; int64 free_storage_bytes=4; string network_type=5; string location_json=6; string agent_health=7; }
+service MdmService {
+  rpc PublishPolicy(Policy) returns (Policy);
+  rpc Poll(Command) returns (Command);
+  rpc Ack(CommandAck) returns (CommandAck);
+}

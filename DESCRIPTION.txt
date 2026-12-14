@@ -1,0 +1,1 @@
+C++20 realtime, Go control-plane, Kotlin Android agent and React console for UMS-MDM: reconcile desired vs reported state, dispatch signed commands and enforce fleet compliance across all fleet types.

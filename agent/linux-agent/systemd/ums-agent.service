@@ -1,0 +1,9 @@
+[Unit]
+Description=UMS-MDM Linux Agent
+After=network-online.target
+[Service]
+ExecStart=/usr/local/bin/ums-agent
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS tenants(id TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS devices(device_id TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, platform TEXT, mode TEXT, state TEXT, applied_policy_version TEXT, last_seen_at TIMESTAMPTZ, last_seq INT DEFAULT 0, cert_serial TEXT, cert_valid_to TIMESTAMPTZ, cert_revoked BOOL DEFAULT FALSE);
+CREATE TABLE IF NOT EXISTS policies(policy_id TEXT, version TEXT, schema_version INT, config_payload JSONB, signature TEXT, PRIMARY KEY(policy_id, version));
+CREATE TABLE IF NOT EXISTS commands(command_id TEXT PRIMARY KEY, device_id TEXT REFERENCES devices(device_id), type TEXT, sequence_id INT, timeout_sec INT, max_retries INT, retry_count INT DEFAULT 0, status TEXT, expires_at TIMESTAMPTZ, idempotency_key TEXT UNIQUE, policy_version TEXT);
+CREATE TABLE IF NOT EXISTS acks(ack_id TEXT PRIMARY KEY, command_id TEXT REFERENCES commands(command_id), device_id TEXT, sequence_id INT, status TEXT, error_code TEXT, reported_policy_version TEXT, signature TEXT, executed_at TIMESTAMPTZ, UNIQUE(device_id, command_id));
+CREATE TABLE IF NOT EXISTS telemetry(device_id TEXT, captured_at TIMESTAMPTZ, battery_pct REAL, free_storage_bytes BIGINT, network_type TEXT, location JSONB, agent_health TEXT);
+CREATE TABLE IF NOT EXISTS audit_log(id BIGSERIAL PRIMARY KEY, at TIMESTAMPTZ DEFAULT now(), trace_id TEXT, device_id TEXT, command_id TEXT, event TEXT, detail TEXT);
+CREATE TABLE IF NOT EXISTS outbox(id BIGSERIAL PRIMARY KEY, topic TEXT, payload JSONB, created_at TIMESTAMPTZ DEFAULT now(), published BOOL DEFAULT FALSE);
+CREATE INDEX IF NOT EXISTS idx_commands_device_seq ON commands(device_id, sequence_id);
+ALTER TABLE devices ENABLE ROW LEVEL SECURITY;
