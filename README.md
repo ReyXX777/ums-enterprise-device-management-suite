@@ -3,7 +3,7 @@
 Single-pane-of-glass Unified Mobile / Endpoint Management: reconcile **desired vs. reported** state, dispatch signed, idempotent commands, and enforce compliance across Android, iOS, Windows and Linux fleets.
 
 reference:
-- **Class ** -> `services/control-plane/internal/domain/` + `agent/*` adapters
+- **Class** -> `services/control-plane/internal/domain/` + `agent/*` adapters
 - **Flow** -> `services/control-plane/internal/reconciler/` + `internal/dispatcher/` + `agent/linux-agent/`
 - **Sequence  (Policy v2.4, cmd 901, seq 14)** -> `docs/DIAGRAM_MAP.md` + `tests/e2e_demo.py` + `docs/API
 ## Quickstart
